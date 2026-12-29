@@ -247,10 +247,8 @@
 }
 
 @media (min-width: 761px) {
-  .member-card:last-child:nth-child(odd) {
+  .member-card:first-child {
     grid-column: 1 / -1;
-    justify-self: center;
-    width: calc((100% - 20px) / 2);
   }
 }
 

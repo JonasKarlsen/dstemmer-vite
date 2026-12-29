@@ -6,6 +6,12 @@ export interface Member {
 }
 
 export const members: Member[] = [
+      {
+    name: "Mette Christin Østby",
+    role: "Dirigent",
+    bio: "Jeg jobber som dirigent og freelance musiker. Utdanningen tok jeg ved Norges Musikkhøgskole og Liszt-akademiet i Ungarn i tillegg. Det har blitt en lang og allsidig erfaring fra inn- og utland. Jeg er opprinnelig fra Oslo men er nå bosatt på Hvaler.",
+    image: "./images/medlemmer/mette.jpeg",
+  },
   {
     name: "Jeanette Helberg Borge",
     role: "2. sopran",
@@ -17,12 +23,6 @@ export const members: Member[] = [
     role: "1. sopran",
     bio: "Jeg er opprinnelig fra Tromsø, men bor nå i Sarpsborg. Sang og musikk har vært en stor del av livet mitt fra korssang til band til å spille obo i symfoniorkester. Revyscenen er også blitt prøvd gjennom årene. Nå er jeg kun i vokalgruppen D'Stemmer og trives godt med det.",
     image: "./images/medlemmer/marit.jpeg",
-  },
-  {
-    name: "Mette Christin Østby",
-    role: "Dirigent",
-    bio: "Jeg jobber som dirigent og freelance musiker. Utdanningen tok jeg ved Norges Musikkhøgskole og Liszt-akademiet i Ungarn i tillegg. Det har blitt en lang og allsidig erfaring fra inn- og utland. Jeg er opprinnelig fra Oslo men er nå bosatt på Hvaler.",
-    image: "./images/medlemmer/mette.jpeg",
   },
   {
     name: "Mona Charlotte Johansen",
@@ -47,5 +47,5 @@ export const members: Member[] = [
     role: "Alt og 2. sopran",
     bio: "Sunget i kor i over 20 år som alt stemme og noe 2. sopran. Synger i et prosjektkor i tillegg til Hvaler trivselskor og vokalgruppen D'Stemmer. Korsang er en stor del av mitt liv og gir meg masse glede og energi.",
     image: "./images/medlemmer/vera.jpeg",
-  },
+  }
 ];
