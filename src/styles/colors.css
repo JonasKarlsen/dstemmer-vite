@@ -1,0 +1,14 @@
+:root {
+  --color-page: #f4eee5;
+  --color-surface: #dd9e4c;
+  --color-surface-raised: #efe3d2;
+  --color-ink: #24332e;
+  --color-ink-muted: #242a27;
+  --color-brand: #8f5145;
+  --color-brand-dark: #693d35;
+  --color-brand-soft: #ead4c5;
+  --color-accent: #c88a42;
+  --color-line: #ddcfbc;
+  --color-white: #ffffff;
+  --color-shadow: rgb(36 51 46 / 12%);
+}
