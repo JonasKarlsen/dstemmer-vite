@@ -3,6 +3,11 @@ import { SiteLayout } from "../components/SiteLayout";
 import { sitePath } from "../sitePath";
 
 const videos = [
+    {
+    title: "D'Stemmer & Harmony Harbour",
+    image: "./images/youtube_thumb4.jpg",
+    href: "https://youtu.be/wASnjQwglbU",
+  },
   {
     title: "D'Stemmer i Fredrikstad Kirke 28. oktober",
     image: "./images/youtube_thumb.png",

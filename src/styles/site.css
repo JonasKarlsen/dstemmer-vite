@@ -290,12 +290,14 @@
 }
 
 .video-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
 }
 
 .video-card {
+  flex: 0 1 calc((100% - 40px) / 3);
   overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: 16px;
@@ -508,9 +510,12 @@
     grid-row: 1;
   }
 
-  .member-grid,
-  .video-grid {
+  .member-grid {
     grid-template-columns: 1fr;
+  }
+
+  .video-card {
+    flex-basis: 100%;
   }
 
   .gallery-grid {

@@ -33,7 +33,7 @@ export const members: Member[] = [
   {
     name: "Ragnhild Øhman",
     role: "1. sopran",
-    bio: "Jeg er gift og har to voksne barn. Min oppvekst bestod av mye sang og musikk hjemme. Jeg startet tidlig med korsang og mindre grupper, både som barn og ungdom. Har vært i flere kor som voksen og syns det er både sosialt og morsomt. Jeg er stolt av å være D'Stemmer i tillegg til ØSS Blanda og det gir mye glede i hverdagen.",
+    bio: "Jeg er gift og har to voksne barn. Min oppvekst bestod av mye sang og musikk hjemme. Jeg startet tidlig med korsang og mindre grupper, både som barn og ungdom. Har vært i flere kor som voksen og syns det er både sosialt og morsomt. Jeg er stolt av å være en del av D'Stemmer i tillegg til ØSS Blanda og det gir mye glede i hverdagen.",
     image: "./images/medlemmer/ragnhild.jpeg",
   },
   {
