@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { SiteLayout } from "../components/SiteLayout";
 import { sitePath } from "../sitePath";
 
@@ -28,6 +29,35 @@ const photos = [
 ];
 
 export function MediaPage() {
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const activePhoto =
+    activePhotoIndex === null ? null : photos[activePhotoIndex];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    if (activePhotoIndex === null) {
+      if (dialog.open) {
+        dialog.close();
+      }
+    } else if (!dialog.open) {
+      dialog.showModal();
+    }
+  }, [activePhotoIndex]);
+
+  const showPreviousPhoto = () =>
+    setActivePhotoIndex((index) =>
+      index === null ? null : (index + photos.length - 1) % photos.length,
+    );
+  const showNextPhoto = () =>
+    setActivePhotoIndex((index) =>
+      index === null ? null : (index + 1) % photos.length,
+    );
+
   return (
     <SiteLayout currentPage="media">
       <header className="page-intro">
@@ -66,13 +96,85 @@ export function MediaPage() {
           <h2 id="photos-title">Bilder</h2>
         </div>
         <div className="gallery-grid">
-          {photos.map((photo) => (
-            <figure className="gallery-image" key={photo.src}>
-              <img src={sitePath(photo.src, "media")} alt={photo.alt} loading="lazy" />
-            </figure>
+          {photos.map((photo, index) => (
+            <button
+              className="gallery-image"
+              key={photo.src}
+              type="button"
+              aria-label={`Forstørr bilde ${index + 1}: ${photo.alt}`}
+              onClick={() => setActivePhotoIndex(index)}
+            >
+              <img src={sitePath(photo.src, "media")} alt="" loading="lazy" />
+            </button>
           ))}
         </div>
       </section>
+      <dialog
+        aria-label="Bildegalleri"
+        className="gallery-dialog"
+        ref={dialogRef}
+        onCancel={(event) => {
+          event.preventDefault();
+          setActivePhotoIndex(null);
+        }}
+        onClose={() => setActivePhotoIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setActivePhotoIndex(null);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            showPreviousPhoto();
+          } else if (event.key === "ArrowRight") {
+            showNextPhoto();
+          }
+        }}
+      >
+        {activePhoto && activePhotoIndex !== null && (
+          <>
+            <div className="gallery-dialog-header">
+              <p className="gallery-dialog-count">
+                Bilde {activePhotoIndex + 1} av {photos.length}
+              </p>
+              <button
+                aria-label="Lukk bildegalleri"
+                className="gallery-dialog-close"
+                type="button"
+                autoFocus
+                onClick={() => setActivePhotoIndex(null)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="gallery-dialog-content">
+              <button
+                aria-label="Forrige bilde"
+                className="gallery-dialog-nav"
+                type="button"
+                onClick={showPreviousPhoto}
+              >
+                ‹
+              </button>
+              <figure className="gallery-dialog-photo">
+                <img
+                  src={sitePath(activePhoto.src, "media")}
+                  alt={activePhoto.alt}
+                />
+                <figcaption>{activePhoto.alt}</figcaption>
+              </figure>
+              <button
+                aria-label="Neste bilde"
+                className="gallery-dialog-nav"
+                type="button"
+                onClick={showNextPhoto}
+              >
+                ›
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
     </SiteLayout>
   );
 }
